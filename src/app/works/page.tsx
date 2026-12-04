@@ -51,7 +51,7 @@ export default function WorksPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.4fr]">
-        <HighchartsCard title="Projects by stage" subtitle="All Chandrapur DMF projects (official)" height={260}
+        <HighchartsCard title="Projects by stage" subtitle="All District Mineral Foundation, Chandrapur projects (official)" height={260}
           options={columns(stage.map((s) => s.label), [{ name: 'Projects', data: stage.map((s) => s.value), color: C.brand }], { horizontal: true })} />
 
         <Card className="p-5">

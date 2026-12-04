@@ -1,5 +1,5 @@
 /**
- * OFFICIAL Chandrapur DMF data — captured from the National DMF Portal (Ministry of Mines, GoI)
+ * OFFICIAL District Mineral Foundation, Chandrapur data — captured from the National DMF Portal (Ministry of Mines, GoI)
  * https://dmfindia.mines.gov.in  ·  State Wise Project Details → Maharashtra → Chandrapur
  * Snapshot: 2 Dec 2026 (portal "Last updated" 04/11/2026 for the district table).
  *

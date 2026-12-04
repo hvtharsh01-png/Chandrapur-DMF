@@ -14,7 +14,7 @@ const NEW_DOCS = [
   { k: 'pr', label: 'Purchase Receipt', icon: 'check' },
 ];
 
-// Chandrapur DMF procurement flow
+// District Mineral Foundation, Chandrapur procurement flow
 type Stage = 'Material Request' | 'Request for Quotation' | 'Purchase Order' | 'Purchase Receipt';
 const STAGES: Stage[] = ['Material Request', 'Request for Quotation', 'Purchase Order', 'Purchase Receipt'];
 const MODULES = ['Procurement Cases', 'Material Requests', 'Request for Quotations', 'Purchase Orders', 'Purchase Receipts'];
@@ -54,7 +54,7 @@ export default function ProcurementPage() {
       <Card className="flex flex-wrap items-center gap-3 p-4">
         <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600"><Icon name="link" size={18} /></span>
         <div className="min-w-0 flex-1">
-          <div className="text-[13px] font-semibold text-ink">Chandrapur DMF procurement — end-to-end works &amp; goods procurement</div>
+          <div className="text-[13px] font-semibold text-ink">District Mineral Foundation, Chandrapur procurement — end-to-end works &amp; goods procurement</div>
           <div className="text-[11.5px] text-muted">Procurement Case → Material Request → Request for Quotation → Purchase Order → Purchase Receipt. Online tendering &amp; Government e-Marketplace enabled.</div>
         </div>
         <div className="hidden flex-wrap gap-1.5 md:flex">

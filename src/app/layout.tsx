@@ -4,7 +4,7 @@ import { AuthProvider } from '@/lib/auth';
 import AppFrame from '@/components/AppFrame';
 
 export const metadata: Metadata = {
-  title: 'Chandrapur DMF Trust · DMF MIS — Maharashtra',
+  title: 'District Mineral Foundation, Chandrapur',
   description: 'District Mineral Foundation (DMF / PMKKKY) monitoring & management information system for Chandrapur district, Maharashtra — built on National DMF Portal project data.',
 };
 

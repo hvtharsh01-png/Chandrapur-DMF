@@ -3,7 +3,7 @@ import * as React from 'react';
 import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
 
-// Chandrapur DMF — blue + orange palette for Highcharts.
+// District Mineral Foundation, Chandrapur — blue + orange palette for Highcharts.
 const BRAND_HEXES = [
   '#1d63c8', // brand blue   (major)
   '#f97316', // orange       (major)
@@ -87,7 +87,7 @@ export function HighchartsCard({ title, subtitle, options, height = 300, headerA
           {headerAction && <div className="shrink-0">{headerAction}</div>}
         </div>
       )}
-      {mounted ? <HighchartsReact highcharts={Highcharts} options={merged} /> : <div style={{ height }} />}
+      {mounted ? <HighchartsReact highcharts={Highcharts} options={merged} /> : <div style={{ height }} className="skeleton rounded-xl" aria-hidden />}
     </div>
   );
 }

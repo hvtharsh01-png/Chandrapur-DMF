@@ -5,7 +5,7 @@ import { C } from '@/lib/theme';
 /**
  * "How compliance is scored" — the 10 PMKKKY-2024 mandates with ALL 23 checkpoints listed in full.
  * Mandates computable from the National DMF Portal's project records are flagged "computed";
- * the rest are "pending" until the Chandrapur DMF Trust supplies its records.
+ * the rest are "pending" until the District Mineral Foundation, Chandrapur supplies its records.
  */
 const COMPUTED = new Set([1, 7]);
 
@@ -13,7 +13,7 @@ export function MandateMethod() {
   return (
     <div className="px-5 py-4">
       <p className="text-[12.5px] leading-relaxed text-ink-soft">
-        The Chandrapur DMF Trust and each block are checked against the <b className="text-ink">10 mandates</b> of PMKKKY 2024 — <b className="text-ink">{TOTAL_CHECKS} compliance checkpoints</b> in all. A unit earns <b className="text-ink">1 point</b> for each checkpoint it has <b className="text-ink">complied</b> (or partially complied) with. Because only some checkpoints can be proven from portal data, the score is shown as <b className="text-ink">met ÷ assessed</b>, never ÷ {TOTAL_CHECKS}.
+        The District Mineral Foundation, Chandrapur and each block are checked against the <b className="text-ink">10 mandates</b> of PMKKKY 2024 — <b className="text-ink">{TOTAL_CHECKS} compliance checkpoints</b> in all. A unit earns <b className="text-ink">1 point</b> for each checkpoint it has <b className="text-ink">complied</b> (or partially complied) with. Because only some checkpoints can be proven from portal data, the score is shown as <b className="text-ink">met ÷ assessed</b>, never ÷ {TOTAL_CHECKS}.
       </p>
 
       <div className="mt-4 grid gap-2.5 lg:grid-cols-2">

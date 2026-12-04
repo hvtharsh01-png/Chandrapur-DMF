@@ -1,4 +1,4 @@
-/** Domain types for the Chandrapur DMF MIS.
+/** Domain types for the District Mineral Foundation, Chandrapur MIS.
  *
  *  NOTE: the type is still called `District` (kept from the state portal this was forked from),
  *  but in this portal a "District" record is a BLOCK of Chandrapur district — the DMF district

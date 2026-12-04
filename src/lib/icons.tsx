@@ -45,17 +45,11 @@ export function Icon({ name, size = 20, className = '', strokeWidth = 1.8 }: { n
   );
 }
 
-/** Chandrapur DMF placeholder emblem — mountain + ascending bars in a ring (minerals + monitoring).
- *  Swap for the official Chandrapur DMF Trust / Government of Maharashtra emblem when supplied. */
-export function DmfMark({ size = 40 }: { size?: number }) {
+/** Official District Mineral Foundation, Chandrapur emblem — public/logo.png (circular crop of the supplied logo). */
+export function DmfMark({ size = 40, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 44 44" aria-label="Chandrapur DMF" role="img">
-      <circle cx="22" cy="22" r="21" fill="#144a9c" stroke="#b6d3fb" strokeWidth="2" />
-      <path d="M9 30 L17 18 L23 26 L29 17 L35 30 Z" fill="#ffffff" />
-      <circle cx="22" cy="13" r="2" fill="#ffffff" />
-      <rect x="13" y="31" width="3.4" height="4" rx="1" fill="#b6d3fb" />
-      <rect x="20.3" y="29" width="3.4" height="6" rx="1" fill="#b6d3fb" />
-      <rect x="27.6" y="27" width="3.4" height="8" rx="1" fill="#b6d3fb" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/logo.png" alt="District Mineral Foundation, Chandrapur" width={size} height={size} draggable={false}
+      className={`shrink-0 rounded-full object-contain ${className}`} style={{ width: size, height: size }} />
   );
 }

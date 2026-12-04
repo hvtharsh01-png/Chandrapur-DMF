@@ -2,7 +2,7 @@
   "name": "chandrapur-dmf-portal",
   "version": "0.1.0",
   "private": true,
-  "description": "Chandrapur DMF Trust — DMF Monitoring & MIS portal for Chandrapur district, Maharashtra (PMKKKY 2024), built on National DMF Portal project data.",
+  "description": "District Mineral Foundation, Chandrapur — DMF Monitoring & MIS portal for Chandrapur district, Maharashtra (PMKKKY 2024), built on National DMF Portal project data.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

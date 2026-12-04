@@ -5,11 +5,17 @@ import { Icon } from '@/lib/icons';
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
+/** Count-up that can never get stuck on 0: it starts at (almost) the real value, so static HTML, background tabs
+ *  and reduced-motion users all see the true figure; the animation is a short flourish on top. */
 export function AnimatedNumber({ value, format }: { value: number; format?: (n: number) => string }) {
-  const [d, setD] = React.useState(0);
+  const [d, setD] = React.useState(value);
   React.useEffect(() => {
-    const controls = animate(0, value, { duration: 1.0, ease: EASE, onUpdate: (v) => setD(v) });
-    return () => controls.stop();
+    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || document.visibilityState === 'hidden') { setD(value); return; }
+    setD(value * 0.82);
+    const controls = animate(value * 0.82, value, { duration: 0.7, ease: EASE, onUpdate: (v) => setD(v) });
+    const settle = window.setTimeout(() => setD(value), 1000); // safety net if animation frames are throttled
+    return () => { controls.stop(); window.clearTimeout(settle); };
   }, [value]);
   return <>{format ? format(d) : Math.round(d).toLocaleString('en-IN')}</>;
 }

@@ -105,3 +105,11 @@ body { color:#1e293b; }
 .kd-tip::before { display:none; }
 .leaflet-popup-content-wrapper { border-radius:0.75rem; box-shadow:0 10px 30px -10px rgba(15,23,42,0.4); }
 .leaflet-popup-content { margin:0.7rem 0.85rem; }
+
+/* loading skeleton */
+@keyframes shimmer { 0% { background-position: -420px 0; } 100% { background-position: 420px 0; } }
+.skeleton { background: linear-gradient(90deg, #eef2f7 25%, #f8fafc 37%, #eef2f7 63%); background-size: 840px 100%; animation: shimmer 1.3s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* tables: sticky header polish + touch-friendly horizontal scroll */
+.overflow-x-auto { -webkit-overflow-scrolling: touch; }

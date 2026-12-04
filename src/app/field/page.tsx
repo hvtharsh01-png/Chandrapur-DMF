@@ -90,7 +90,7 @@ export default function FieldPage() {
             </tbody>
           </table>
         </div>
-        <div className="px-5 py-3 text-[11px] text-muted"><Icon name="link" size={12} className="mr-1 inline" /> Geo-tagging, photo capture & beneficiary verification for <b className="text-ink">Chandrapur DMF</b> field works. Projects are real (largest on the portal); visit counts, photos and verification status are <b className="text-ink">illustrative</b> until wired to file storage.</div>
+        <div className="px-5 py-3 text-[11px] text-muted"><Icon name="link" size={12} className="mr-1 inline" /> Geo-tagging, photo capture & beneficiary verification for <b className="text-ink">District Mineral Foundation, Chandrapur</b> field works. Projects are real (largest on the portal); visit counts, photos and verification status are <b className="text-ink">illustrative</b> until wired to file storage.</div>
       </Card>
     </div>
   );

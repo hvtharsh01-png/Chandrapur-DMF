@@ -58,10 +58,11 @@ export default function LoginPage() {
     <main className="relative min-h-screen w-full overflow-hidden" style={{ background: 'linear-gradient(120deg, #eef5ff 0%, #d9e8ff 45%, #b6d3fb 100%)' }}>
       {/* branding + map art — left / centre */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62%] lg:block">
-        <div className="absolute left-[5%] top-[9%] max-w-[44%]">
+        <div className="absolute left-[5%] top-[7%] max-w-[46%]">
+          <DmfMark size={96} className="mb-5 shadow-[0_18px_40px_-14px_rgba(8,27,69,0.55)] ring-4 ring-white/80" />
           <div className="font-display text-[15px] font-semibold uppercase tracking-[0.3em] text-brand-700">Maharashtra</div>
-          <div className="mt-1 font-display text-[clamp(38px,4.6vw,78px)] font-extrabold leading-[0.95] tracking-tight text-brand-800">CHANDRAPUR<br /><span style={{ color: '#f97316' }}>DMF</span></div>
-          <div className="mt-2 text-[15px] font-semibold uppercase tracking-[0.2em] text-brand-700">District Mineral Foundation</div>
+          <div className="mt-1 font-display text-[clamp(30px,3.7vw,62px)] font-extrabold leading-[1] tracking-tight text-brand-800">DISTRICT MINERAL<br />FOUNDATION<br /><span style={{ color: '#f97316' }}>CHANDRAPUR</span></div>
+          <div className="mt-3 text-[13px] font-semibold uppercase tracking-[0.18em] text-brand-700">For a stronger, inclusive and greener Chandrapur</div>
           <p className="mt-5 max-w-[440px] text-[14px] leading-relaxed text-ink-soft">Monitoring {STATE.works.total.toLocaleString('en-IN')} DMF projects worth {crore(STATE.cumulative)} across {STATE.blocks} blocks — built on National DMF Portal data.</p>
         </div>
         <div className="absolute bottom-[5%] right-[2%] top-[34%] w-[56%]"><DistrictArt /></div>
@@ -78,10 +79,10 @@ export default function LoginPage() {
             boxShadow: '0 36px 80px -24px rgba(15,23,42,0.55), inset 0 1px 0 rgba(255,255,255,0.8)',
           }}>
           <div className="mb-5 flex items-center gap-3">
-            <DmfMark size={42} />
+            <DmfMark size={54} />
             <div className="leading-tight">
-              <div className="font-display text-[14px] font-semibold text-ink">Chandrapur, Maharashtra</div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-soft">District Mineral Foundation Trust</div>
+              <div className="font-display text-[14px] font-semibold leading-snug text-ink">District Mineral Foundation, Chandrapur</div>
+              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-soft">Government of Maharashtra</div>
             </div>
           </div>
 
@@ -112,7 +113,7 @@ export default function LoginPage() {
           <div className="mt-5 rounded-lg bg-white/60 px-3 py-2.5 text-center text-[11.5px] text-ink-soft ring-1 ring-white/60">
             Demo access — <span className="font-semibold text-ink">admin</span> / <span className="font-semibold text-ink">dmf2026</span>
           </div>
-          <p className="mt-4 text-center text-[11px] leading-relaxed text-ink/70">Authorised access only · Chandrapur DMF Trust, Maharashtra</p>
+          <p className="mt-4 text-center text-[11px] leading-relaxed text-ink/70">Authorised access only · District Mineral Foundation, Chandrapur, Maharashtra</p>
         </div>
       </section>
     </main>

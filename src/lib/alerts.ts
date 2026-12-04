@@ -5,7 +5,7 @@ export interface Alert { rag: 'bad' | 'warn'; title: string; sub: string; href: 
 /** Alerts derived from the real portal data — shown in the header bell. */
 export function getAlerts(): Alert[] {
   const alerts: Alert[] = [];
-  if (STATE.hpShare < 70) alerts.push({ rag: 'bad', title: `High-priority share is ${STATE.hpShare}% — below the 70% floor`, sub: 'Chandrapur DMF · rebalance the 70 / 30 split', href: '/compliance' });
+  if (STATE.hpShare < 70) alerts.push({ rag: 'bad', title: `High-priority share is ${STATE.hpShare}% — below the 70% floor`, sub: 'District Mineral Foundation, Chandrapur · rebalance the 70 / 30 split', href: '/compliance' });
   const hpGap = DISTRICTS.filter((d) => d.compliance.highPrioritySharePct < 60).sort((a, b) => a.compliance.highPrioritySharePct - b.compliance.highPrioritySharePct)[0];
   if (hpGap) alerts.push({ rag: 'warn', title: `High-priority spend only ${hpGap.compliance.highPrioritySharePct}% in ${hpGap.name}`, sub: `${hpGap.name} block · lowest in the district`, href: '/districts' });
   if (STATE.works.delayed > 0) alerts.push({ rag: 'bad', title: `${STATE.works.delayed} ongoing projects past their estimated duration`, sub: 'Ongoing works that have overrun the agency-reported timeline', href: '/works' });

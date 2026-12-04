@@ -1,5 +1,5 @@
 /**
- * Chandrapur DMF palette as plain constants (for Highcharts, inline SVG, etc.).
+ * District Mineral Foundation, Chandrapur palette as plain constants (for Highcharts, inline SVG, etc.).
  * Aligned to the finance-dashboard portal: deep "royal" purple brand on slate. Mirrors tailwind.config.ts.
  */
 export const BRAND = {

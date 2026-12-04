@@ -1,6 +1,6 @@
 import { DISTRICTS } from './data';
 
-/** Form definitions for the Chandrapur DMF procurement documents —
+/** Form definitions for the District Mineral Foundation, Chandrapur procurement documents —
  *  Material Request → Request for Quotation → Purchase Order → Purchase Receipt. */
 
 export type FieldType = 'data' | 'select' | 'date' | 'datetime' | 'currency' | 'percent' | 'int' | 'float' | 'check' | 'textarea';

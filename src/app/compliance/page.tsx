@@ -24,7 +24,7 @@ export default function CompliancePage() {
   const assessedAll = DIST.assessed;
 
   const rows: { key: string; name: string; sub?: string; tier?: 'A' | 'B' | 'C'; c: ReturnType<typeof compliance23>; strong?: boolean }[] = [
-    { key: 'dist', name: 'Chandrapur DMF Trust', sub: 'district-wide', c: DIST, strong: true },
+    { key: 'dist', name: 'District Mineral Foundation, Chandrapur', sub: 'district-wide', c: DIST, strong: true },
     ...DISTRICTS.map((d) => ({ key: d.id, name: d.name, tier: d.tier, c: C23.get(d.id)! })),
   ];
 
@@ -45,7 +45,7 @@ export default function CompliancePage() {
           <Icon name="shield" size={15} /> DMF · PMKKKY 2024 compliance framework
         </div>
         <div className="mt-1 text-[12.5px] leading-relaxed text-ink-soft">
-          PMKKKY 2024 sets <b className="text-ink">10 mandates</b> broken into <b className="text-ink">{TOTAL_CHECKS} checkpoints</b>. The National DMF Portal carries project records, not governance records — so this page <b className="text-ink">computes only what the data can prove</b>: whether affected areas are tagged (mandate 1) and the two 70% floors of the 70 : 30 rule (mandate 7), for the district and for each block. Everything else shows <span className="font-semibold">pending</span> until the Chandrapur DMF Trust supplies its records (see the note at the bottom).
+          PMKKKY 2024 sets <b className="text-ink">10 mandates</b> broken into <b className="text-ink">{TOTAL_CHECKS} checkpoints</b>. The National DMF Portal carries project records, not governance records — so this page <b className="text-ink">computes only what the data can prove</b>: whether affected areas are tagged (mandate 1) and the two 70% floors of the 70 : 30 rule (mandate 7), for the district and for each block. Everything else shows <span className="font-semibold">pending</span> until the District Mineral Foundation, Chandrapur supplies its records (see the note at the bottom).
         </div>
       </Card>
 
@@ -153,7 +153,7 @@ export default function CompliancePage() {
       <Card className="p-5">
         <div className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-brand-600">Completing the picture</div>
         <div className="mt-1 text-[12.5px] leading-relaxed text-ink-soft">
-          Audit, annual-report, perspective-plan, endowment, Governing Council and disclosure checkpoints live in the Trust&rsquo;s own records. Once the Chandrapur DMF Trust reports them, enter each status (<code className="rounded bg-ink/5 px-1">ok</code> · <code className="rounded bg-ink/5 px-1">partial</code> · <code className="rounded bg-ink/5 px-1">no</code>) in <code className="rounded bg-ink/5 px-1">DMFT_INPUT</code> in <code className="rounded bg-ink/5 px-1">src/lib/data/compliance.ts</code> — the district row, every block row and the scores above update automatically.
+          Audit, annual-report, perspective-plan, endowment, Governing Council and disclosure checkpoints live in the Trust&rsquo;s own records. Once the District Mineral Foundation, Chandrapur reports them, enter each status (<code className="rounded bg-ink/5 px-1">ok</code> · <code className="rounded bg-ink/5 px-1">partial</code> · <code className="rounded bg-ink/5 px-1">no</code>) in <code className="rounded bg-ink/5 px-1">DMFT_INPUT</code> in <code className="rounded bg-ink/5 px-1">src/lib/data/compliance.ts</code> — the district row, every block row and the scores above update automatically.
         </div>
       </Card>
       </>

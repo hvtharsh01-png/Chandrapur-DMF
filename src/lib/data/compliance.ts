@@ -9,7 +9,7 @@ import { DISTRICT_TOTALS } from './real';
  *   • Mandate 1 · checkpoint 1  — inferred: every Chandrapur project carries a Direct / Indirect tag.
  *   • Mandate 7 · both checkpoints — computed (70:30 priority split; ≥70% in directly-affected areas),
  *     per block AND for the whole district.
- *   • Everything else is "not assessed" until the Chandrapur DMF Trust supplies its records.
+ *   • Everything else is "not assessed" until the District Mineral Foundation, Chandrapur supplies its records.
  *
  * ➜ To record what the Trust reports, fill `DMFT_INPUT` below ('ok' | 'partial' | 'no'). Those district-level
  *   statuses then flow into the district row and every block row of the compliance matrix.
@@ -56,7 +56,7 @@ export const MANDATES: { n: number; name: string; checks: string[] }[] = [
 ];
 export const TOTAL_CHECKS = MANDATES.reduce((s, m) => s + m.checks.length, 0); // 23
 
-/** Chandrapur DMF Trust's own district-level status for the checkpoints the portal cannot show.
+/** District Mineral Foundation, Chandrapur's own district-level status for the checkpoints the portal cannot show.
  *  'na' = not yet supplied. Edit these as the Trust reports (one array per mandate, in order). */
 export const DMFT_INPUT: Chk[][] = [
   ['na', 'na', 'na'],        // 1 mining areas  (checkpoint 1 is inferred separately)
@@ -97,7 +97,7 @@ export function compliance23(d: District) {
   return summarise(evalMandates(d.compliance.highPrioritySharePct, d.compliance.affectedAreaSpendPct, d.compliance.areaTaggedPct));
 }
 
-/** Status of the Chandrapur DMF Trust as a whole (district-wide figures). */
+/** Status of the District Mineral Foundation, Chandrapur as a whole (district-wide figures). */
 export function districtCompliance23() {
   const hp = (DISTRICT_TOTALS.highPriorityAmt / DISTRICT_TOTALS.sanctioned) * 100;
   const dir = (DISTRICT_TOTALS.directAmt / DISTRICT_TOTALS.sanctioned) * 100;

@@ -1,4 +1,4 @@
-# Chandrapur DMF — Monitoring & MIS (Maharashtra)
+# District Mineral Foundation, Chandrapur — Monitoring & MIS
 
 A Next.js + TypeScript portal for the **Chandrapur District Mineral Foundation Trust (DMFT)**, adapted from the
 Chhattisgarh DMF portal (`hvtharsh01-png/CG-DMF`) and built on **real project data from the National DMF Portal**
@@ -67,8 +67,7 @@ Maharashtra → Chandrapur in a browser, replay the table's own request with `le
 
 ## Known gaps / next steps
 * **Block boundaries** come from the LGD sub-district layer (ramSeraph/indian_admin_boundaries), trimmed to Chandrapur's 15 blocks (~350 KB). Two names differ from the portal (LGD "Sawali" = Saoli, "Nagbhir" = Nagbhid) and are mapped by id in `public/geo/chandrapur_blocks.geojson`. The login backdrop still uses a coarser district outline.
-* **Emblem**: `DmfMark` in `src/lib/icons.tsx` is a placeholder — swap for the official Chandrapur DMF Trust / Government
-  of Maharashtra emblem.
+* **Emblem**: the supplied logo lives in `assets/logo-original.jpeg`; `public/logo.png` (circular crop) and `src/app/icon.png` (favicon) are generated from it and used through `DmfMark` in `src/lib/icons.tsx`. A clean export of the logo (the photo has a stray cursor icon over the “A” in CHANDRAPUR) would sharpen it.
 * **Auth** is a client-side demo gate (credentials are in the bundle) — replace with real SSO before going online.
 * **Next.js 14.2.5** (the template's version) has published security advisories; upgrade to a patched 14.2.x before deploying.
 
