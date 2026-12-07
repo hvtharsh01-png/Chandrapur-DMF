@@ -94,13 +94,15 @@ function summarise(mandates: MandateEval[]) {
 
 /** Status of one block across the 10 mandates (computed rows from real data; the rest from DMFT_INPUT). */
 export function compliance23(d: District) {
+  // a block with no project in the selected year has nothing to assess
+  if (!d.works.total) return summarise(MANDATES.map((m) => ({ n: m.n, name: m.name, checks: m.checks.map((label) => ({ label, status: 'na' as Chk })), met: 0, total: m.checks.length, assessed: 0 })));
   return summarise(evalMandates(d.compliance.highPrioritySharePct, d.compliance.affectedAreaSpendPct, d.compliance.areaTaggedPct));
 }
 
 /** Status of the District Mineral Foundation, Chandrapur as a whole (district-wide figures). */
-export function districtCompliance23() {
-  const hp = (DISTRICT_TOTALS.highPriorityAmt / DISTRICT_TOTALS.sanctioned) * 100;
-  const dir = (DISTRICT_TOTALS.directAmt / DISTRICT_TOTALS.sanctioned) * 100;
+export function districtCompliance23(totals: typeof DISTRICT_TOTALS = DISTRICT_TOTALS) {
+  const hp = (totals.highPriorityAmt / totals.sanctioned) * 100;
+  const dir = (totals.directAmt / totals.sanctioned) * 100;
   return summarise(evalMandates(hp, dir, 100));
 }
 

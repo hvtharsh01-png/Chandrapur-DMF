@@ -4,10 +4,6 @@
  *  but in this portal a "District" record is a BLOCK of Chandrapur district — the DMF district
  *  itself is the single roll-up (`STATE` in ./index). */
 
-/** Block funding tier — a portal construct for comparing blocks (NOT a statutory tier).
- *  A = sanctioned > ₹100 Cr · B = ₹60–100 Cr · C = < ₹60 Cr. */
-export type Tier = 'A' | 'B' | 'C';
-
 export type Rag = 'ok' | 'warn' | 'bad' | 'na';
 
 export interface FundFlow {
@@ -63,7 +59,6 @@ export interface District {
   minerals: string[];
   annualCollection: number;  // ₹ Cr — unused per block (0)
   cumulative: number;        // ₹ Cr — SANCTIONED amount (the per-block headline figure)
-  tier: Tier;
   funds: FundFlow;
   works: WorksSummary;
   sectorSpend: Record<string, number>; // ₹ Cr by sector (sanctioned)

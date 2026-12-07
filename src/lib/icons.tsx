@@ -45,11 +45,12 @@ export function Icon({ name, size = 20, className = '', strokeWidth = 1.8 }: { n
   );
 }
 
-/** Official District Mineral Foundation, Chandrapur emblem — public/logo.png (circular crop of the supplied logo). */
+/** Seal of Maharashtra in orange — public/seal-maharashtra.svg (orange-only rendering of the supplied seal;
+ *  the original is in assets/). */
 export function DmfMark({ size = 40, className = '' }: { size?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/logo.png" alt="District Mineral Foundation, Chandrapur" width={size} height={size} draggable={false}
-      className={`shrink-0 rounded-full object-contain ${className}`} style={{ width: size, height: size }} />
+    <img src="/seal-maharashtra.svg" alt="Seal of Maharashtra" width={size} height={size} draggable={false}
+      className={`shrink-0 object-contain ${className}`} style={{ width: size, height: size }} />
   );
 }

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Icon, DmfMark } from '@/lib/icons';
+import { YearBar } from '@/lib/year';
 import { useAuth } from '@/lib/auth';
 import { getAlerts, avgCompliance } from '@/lib/alerts';
 import { C } from '@/lib/theme';
@@ -56,7 +57,7 @@ function BellMenu() {
 const NAV = [
   { href: '/', label: 'District Command Centre', icon: 'command' },
   { href: '/compliance', label: 'Compliance Framework', icon: 'shield' },
-  { href: '/districts', label: 'Blocks & Tiers', icon: 'layers' },
+  { href: '/districts', label: 'Blocks', icon: 'layers' },
   { href: '/map', label: 'GIS Map · Chandrapur → Block', icon: 'map' },
   { href: '/funds', label: 'Fund Flow', icon: 'rupee' },
   { href: '/works', label: 'Works Tracker', icon: 'works' },
@@ -69,7 +70,7 @@ const NAV = [
 const TITLES: Record<string, { t: string; s: string }> = {
   '/': { t: 'District Command Centre', s: 'Chandrapur, Maharashtra · National DMF Portal data' },
   '/compliance': { t: 'PMKKKY Compliance Framework', s: '10 mandates · 23 checkpoints · computed where the portal allows' },
-  '/districts': { t: 'Blocks & Funding Tiers', s: '15 blocks · > ₹100 Cr · ₹60–100 Cr · < ₹60 Cr sanctioned' },
+  '/districts': { t: 'Blocks', s: '15 blocks of Chandrapur district' },
   '/map': { t: 'GIS Map — Chandrapur Blocks', s: 'District boundary · one marker per block' },
   '/works': { t: 'Works — Four-Gate Tracker', s: 'Detailed Project Report → Funds → Advance → Completed' },
   '/interventions': { t: 'Flagship Interventions', s: 'Real themes from the portal · with a proposed digital layer' },
@@ -80,6 +81,9 @@ const TITLES: Record<string, { t: string; s: string }> = {
   '/procurement': { t: 'Procurement', s: 'District Mineral Foundation, Chandrapur works & goods procurement' },
   '/procurement/new': { t: 'New Procurement Document', s: 'Material Request · Request for Quotation · PO · Receipt · Invoice' },
 };
+
+/** Pages whose figures follow the financial-year filter. */
+const FY_PAGES = ['/', '/compliance', '/districts', '/map', '/funds', '/works', '/beneficiaries'];
 
 const RAIL = 62;   // match the header bar's thickness
 const OFFSET = 84; // rail left (14) + rail width (62) + 8px gap
@@ -318,6 +322,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </div>
         <main id="main" className="max-w-[1540px] px-3 pb-14 pt-[88px] sm:px-6 md:pt-[96px] lg:px-8">
           <OfflineBanner />
+          {FY_PAGES.includes(norm) && <YearBar />}
           <div key={norm} className="page-in">
               {children}
           </div>

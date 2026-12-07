@@ -1,10 +1,11 @@
 'use client';
 import * as React from 'react';
-import { STATE, DISTRICT_TOTALS as T, MH_STATE, INDIA, YEARWISE, SECTORS, SECTOR_TOTALS, DISTRICTS, AGENCIES, THEMES, NOT_TAGGED } from '@/lib/data';
+import { MH_STATE, INDIA, YEARWISE, FUNDS_COLLECTED } from '@/lib/data';
+import { useData } from '@/lib/year';
 import { C, SECTOR_COLORS } from '@/lib/theme';
 import { crore, compact, pct } from '@/lib/format';
 import { Card, Segmented } from '@/components/ui';
-import { Kpi, KpiNum, TierBadge } from '@/components/kit';
+import { Kpi, KpiNum } from '@/components/kit';
 import { HighchartsCard } from '@/components/charts/HighchartsCard';
 import { columns, trend, donut } from '@/lib/charts';
 
@@ -43,6 +44,7 @@ function SubtotalRow({ label, s, grand }: { label: string; s: Omit<SRow, 'name'>
 }
 
 export default function FundsPage() {
+  const { DISTRICT_TOTALS: T, SECTORS, SECTOR_TOTALS, DISTRICTS, AGENCIES, THEMES, NOT_TAGGED, fy, label } = useData();
   const [view, setView] = React.useState<View>('sector');
 
   const hp = SECTORS.filter((s) => s.group === 'hp');
@@ -59,18 +61,20 @@ export default function FundsPage() {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Kpi label="Sanctioned (project cost)" tone="gold" icon="rupee" value={<KpiNum n={T.sanctioned} format={(x) => crore(x)} />} sub={`${compact(T.works)} projects · official`} />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <Kpi label="Funds collected" tone="gold" icon="rupee" value={<KpiNum n={FUNDS_COLLECTED} format={(x) => crore(x)} />} sub="cumulative · supplied by the Foundation" />
+        <Kpi label="Sanctioned (project cost)" tone="blue" icon="doc" value={<KpiNum n={T.sanctioned} format={(x) => crore(x)} />} sub={`${compact(T.works)} projects · ${label}`} />
         <Kpi label="Expenditure" tone="green" icon="check" value={<KpiNum n={T.expenditure} format={(x) => crore(x)} />} sub={`${pct(T.expenditure, T.sanctioned)}% of sanctioned`} />
         <Kpi label="Committed, yet to spend" tone="ink" icon="doc" value={<KpiNum n={balance} format={(x) => crore(x)} />} sub="excl. cancelled projects" />
-        <Kpi label="Maharashtra DMF collected" tone="blue" icon="arrowUpRight" value={<KpiNum n={MH_STATE.collection} format={(x) => crore(x)} />} sub={`${MH_STATE.dmfSetUp} DMF districts · Chandrapur not split out`} />
+        <Kpi label="Not yet sanctioned" tone="amber" icon="arrowUpRight" value={fy === 'all' ? <KpiNum n={FUNDS_COLLECTED - T.sanctioned} format={(x) => crore(x)} /> : '—'} sub={fy === 'all' ? 'collected minus sanctioned' : 'no year-wise collection figure'} />
       </div>
+
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
         <HighchartsCard title="Sanctioned & spent by financial year" subtitle="₹ Cr · FY recorded on each project · no projects tagged to 2022-23" height={270}
           options={trend(YEARWISE.map((y) => y.year), [{ name: 'Sanctioned', data: YEARWISE.map((y) => y.amount), color: C.brand, type: 'area' }, { name: 'Spent', data: YEARWISE.map((y) => y.spent), color: C.gold, type: 'line' }], { valueSuffix: ' Cr' })} />
-        <HighchartsCard title="Chandrapur in context" subtitle="₹ Cr sanctioned · Chandrapur vs rest of Maharashtra" height={270}
-          options={columns(['Chandrapur', 'Rest of Maharashtra'], [{ name: 'Sanctioned', data: [T.sanctioned, MH_STATE.sanctioned - T.sanctioned], color: C.brand }, { name: 'Spent', data: [T.expenditure, MH_STATE.spent - T.expenditure], color: C.gold }], { valueSuffix: ' Cr' })} />
+        <HighchartsCard title="Fund pipeline" subtitle={fy === 'all' ? '₹ Cr · collected → sanctioned → spent' : `₹ Cr · sanctioned → spent · ${label}`} height={270}
+          options={columns(fy === 'all' ? ['Collected', 'Sanctioned', 'Spent'] : ['Sanctioned', 'Spent'], [{ name: '₹ Cr', data: fy === 'all' ? [FUNDS_COLLECTED, T.sanctioned, T.expenditure] : [T.sanctioned, T.expenditure], color: C.brand }], { valueSuffix: ' Cr' })} />
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.5fr]">
@@ -109,7 +113,6 @@ export default function FundsPage() {
                 <thead className="sticky top-0 bg-white">
                   <tr className="border-b-2 border-line text-[10px] uppercase tracking-wide text-muted">
                     <th className="px-4 py-2 text-left font-semibold">Block</th>
-                    <th className="px-2 py-2 text-center font-semibold">Tier</th>
                     <th className="px-2 py-2 text-right font-semibold">Projects</th>
                     <th className="px-2 py-2 text-right font-semibold">Sanctioned</th>
                     <th className="px-2 py-2 text-right font-semibold">Expenditure</th>
@@ -120,7 +123,6 @@ export default function FundsPage() {
                   {blocks.map((d) => (
                     <tr key={d.id} className="border-b border-line/70 last:border-0 hover:bg-bg">
                       <td className="px-4 py-2 font-medium text-ink">{d.name}</td>
-                      <td className="px-2 py-2 text-center"><TierBadge tier={d.tier} /></td>
                       <td className="px-2 py-2 text-right tabular-nums">{d.works.total.toLocaleString('en-IN')}</td>
                       <td className="px-2 py-2 text-right tabular-nums">{inr2(d.funds.sanctioned)}</td>
                       <td className="px-2 py-2 text-right font-semibold tabular-nums text-ink">{inr2(d.funds.utilised)}</td>
@@ -128,14 +130,14 @@ export default function FundsPage() {
                     </tr>
                   ))}
                   <tr className="border-b border-line/70 text-ink-soft">
-                    <td className="px-4 py-2 italic">Not tagged to a block</td><td />
+                    <td className="px-4 py-2 italic">Not tagged to a block</td>
                     <td className="px-2 py-2 text-right tabular-nums">{NOT_TAGGED.works}</td>
                     <td className="px-2 py-2 text-right tabular-nums">{inr2(NOT_TAGGED.sanctioned)}</td>
                     <td className="px-2 py-2 text-right tabular-nums">{inr2(NOT_TAGGED.expenditure)}</td>
                     <td className="px-4 py-2 text-right tabular-nums">{pct(NOT_TAGGED.expenditure, NOT_TAGGED.sanctioned)}%</td>
                   </tr>
                   <tr className="border-t-2 border-line bg-brand-50 font-bold text-ink">
-                    <td className="px-4 py-2">Chandrapur district</td><td />
+                    <td className="px-4 py-2">Chandrapur district</td>
                     <td className="px-2 py-2 text-right tabular-nums">{T.works.toLocaleString('en-IN')}</td>
                     <td className="px-2 py-2 text-right tabular-nums">{inr2(T.sanctioned)}</td>
                     <td className="px-2 py-2 text-right tabular-nums">{inr2(T.expenditure)}</td>
@@ -171,7 +173,7 @@ export default function FundsPage() {
               </table>
             )}
           </div>
-          <div className="px-5 py-3 text-[11px] text-muted">Source: <b className="text-ink">National DMF Portal</b> — Chandrapur project records (snapshot 2 Dec 2026). Maharashtra: sanctioned {inr0(MH_STATE.sanctioned)}, spent {inr0(MH_STATE.spent)}; India: sanctioned {inr0(INDIA.sanctioned)}. Agency names are as entered on the portal (some are variants of the same office).</div>
+          <div className="px-5 py-3 text-[11px] text-muted">Source: <b className="text-ink">National DMF Portal</b> — Chandrapur project records (snapshot 2 Dec 2026) · {label}. Maharashtra: sanctioned {inr0(MH_STATE.sanctioned)}, spent {inr0(MH_STATE.spent)}; India: sanctioned {inr0(INDIA.sanctioned)}. Agency names are as entered on the portal (some are variants of the same office).</div>
         </Card>
       </div>
 

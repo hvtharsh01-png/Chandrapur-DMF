@@ -20,8 +20,8 @@ export const METRICS: Metric[] = [
 ];
 
 /** value range across blocks for a metric (for the colour scale). */
-export function metricRange(m: Metric): [number, number] {
-  const vals = DISTRICTS.map(m.value);
+export function metricRange(m: Metric, list: District[] = DISTRICTS): [number, number] {
+  const vals = list.map(m.value);
   return [Math.min(...vals), Math.max(...vals)];
 }
 

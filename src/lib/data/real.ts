@@ -24,7 +24,7 @@ export const DISTRICT_TOTALS = {
   directAmt: 1632.31, indirectAmt: 425.21, // by "area of intervention"
   directWorks: 6221, indirectWorks: 3192,
   beneficiaries: 1840247, // Σ "No. of beneficiaries" reported on projects (portal-reported, not de-duplicated)
-  overdue: 280, overdueAmt: 152.74, // ongoing projects past their estimated duration (444 ongoing report a duration)
+  overdue: 280, overdueAmt: 148.72, // ongoing projects past their estimated duration (444 ongoing report a duration)
 };
 
 /** Maharashtra state context (National DMF Portal: DMF Collection / Allocation & Spent pages). */

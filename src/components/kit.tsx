@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Icon } from '@/lib/icons';
 import { C, RAG, type Rag } from '@/lib/theme';
-import type { Tier } from '@/lib/data/types';
 import { AnimatedNumber, EASE } from './ui';
 
 // Pastel + skeuomorphic KPI tiles — light gradient of each shade, dark text, soft tactile depth, azure frame.
@@ -68,20 +67,6 @@ export function RagPill({ rag, label }: { rag: Rag; label?: string }) {
     <span className="pill" style={{ background: r.bg, color: r.fg }}>
       <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'currentColor' }} />
       {label ?? r.label}
-    </span>
-  );
-}
-
-export function TierBadge({ tier, withRange = false }: { tier: Tier; withRange?: boolean }) {
-  const map: Record<Tier, { bg: string; fg: string; range: string }> = {
-    A: { bg: '#1d63c8', fg: '#fff', range: '> ₹100 Cr' },
-    B: { bg: '#d9e8ff', fg: '#144a9c', range: '₹60–100 Cr' },
-    C: { bg: '#f1f5f9', fg: '#64748b', range: '< ₹60 Cr' },
-  };
-  const m = map[tier];
-  return (
-    <span className="pill" style={{ background: m.bg, color: m.fg }}>
-      Tier {tier}{withRange && <span className="font-normal opacity-80">· {m.range}</span>}
     </span>
   );
 }

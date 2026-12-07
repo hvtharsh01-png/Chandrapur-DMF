@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
-import { WORKS, STATE, DISTRICT_TOTALS as T, type Work } from '@/lib/data';
+import { type Work } from '@/lib/data';
+import { useData } from '@/lib/year';
 import { C } from '@/lib/theme';
 import { crore, pct } from '@/lib/format';
 import { Card, Segmented, Select, EmptyState } from '@/components/ui';
@@ -25,6 +26,7 @@ function match(w: Work, f: Filter): boolean {
 }
 
 export default function WorksPage() {
+  const { WORKS, STATE, DISTRICT_TOTALS: T, label } = useData();
   const [filter, setFilter] = React.useState<Filter>('all');
   const [block, setBlock] = React.useState('');
   const [q, setQ] = React.useState('');
@@ -51,7 +53,7 @@ export default function WorksPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.4fr]">
-        <HighchartsCard title="Projects by stage" subtitle="All District Mineral Foundation, Chandrapur projects (official)" height={260}
+        <HighchartsCard title="Projects by stage" subtitle={`District Mineral Foundation, Chandrapur · ${label} (official)`} height={260}
           options={columns(stage.map((s) => s.label), [{ name: 'Projects', data: stage.map((s) => s.value), color: C.brand }], { horizontal: true })} />
 
         <Card className="p-5">

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth';
 import AppFrame from '@/components/AppFrame';
+import { YearProvider } from '@/lib/year';
 
 export const metadata: Metadata = {
   title: 'District Mineral Foundation, Chandrapur',
@@ -21,7 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <AuthProvider>
-          <AppFrame>{children}</AppFrame>
+          <YearProvider>
+            <AppFrame>{children}</AppFrame>
+          </YearProvider>
         </AuthProvider>
       </body>
     </html>

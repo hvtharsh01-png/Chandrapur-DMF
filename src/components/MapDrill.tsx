@@ -4,7 +4,8 @@ import * as React from 'react';
 import * as L from 'leaflet';
 import { MapContainer, TileLayer, GeoJSON, useMap } from 'react-leaflet';
 import type { PathOptions } from 'leaflet';
-import { DISTRICT_CENTER, METRICS, metricRange, shade, blockById, type MetricKey } from '@/lib/data/geo';
+import { DISTRICT_CENTER, METRICS, metricRange, shade, type MetricKey } from '@/lib/data/geo';
+import type { District } from '@/lib/data/types';
 
 type FC = { type: 'FeatureCollection'; features: any[] };
 
@@ -21,14 +22,16 @@ function Fitter({ blocks, selectedId }: { blocks: FC | null; selectedId: string 
 }
 
 /** Real block boundaries (LGD sub-districts, Chandrapur) shaded by the chosen metric. */
-export default function MapDrill({ metricKey, selectedId, onSelect }: {
+export default function MapDrill({ metricKey, selectedId, onSelect, rows, dataKey }: {
   metricKey: MetricKey; selectedId: string | null; onSelect: (id: string | null) => void;
+  rows: District[]; dataKey: string;
 }) {
+  const blockById = (id: string) => rows.find((d) => d.id === id);
   const [blocks, setBlocks] = React.useState<FC | null>(null);
   React.useEffect(() => { fetch('/geo/chandrapur_blocks.geojson').then((r) => r.json()).then(setBlocks).catch(() => {}); }, []);
 
   const metric = METRICS.find((m) => m.key === metricKey)!;
-  const [lo, hi] = metricRange(metric);
+  const [lo, hi] = metricRange(metric, rows);
 
   const style = (feature: any): PathOptions => {
     const d = blockById(feature.properties.id);
@@ -42,7 +45,7 @@ export default function MapDrill({ metricKey, selectedId, onSelect }: {
     <MapContainer center={DISTRICT_CENTER} zoom={8.5} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; OpenStreetMap contributors · boundaries: LGD sub-districts' />
       {blocks && (
-        <GeoJSON key={`${metricKey}-${selectedId ?? 'all'}`} data={blocks as any} style={style as any}
+        <GeoJSON key={`${dataKey}-${metricKey}-${selectedId ?? 'all'}`} data={blocks as any} style={style as any}
           onEachFeature={(feature: any, layer) => {
             const id = feature.properties.id as string;
             const d = blockById(id);

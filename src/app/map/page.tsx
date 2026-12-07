@@ -1,12 +1,12 @@
 'use client';
 import * as React from 'react';
 import dynamic from 'next/dynamic';
-import { DISTRICTS, STATE } from '@/lib/data';
+import { useData } from '@/lib/year';
 import { METRICS, metricRange, shade, type MetricKey } from '@/lib/data/geo';
 import { C } from '@/lib/theme';
 import { crore, compact, pct } from '@/lib/format';
 import { Card, Segmented } from '@/components/ui';
-import { TierBadge, RagPill, StatBox } from '@/components/kit';
+import { RagPill, StatBox } from '@/components/kit';
 import { Icon } from '@/lib/icons';
 
 const MapDrill = dynamic(() => import('@/components/MapDrill'), {
@@ -19,8 +19,9 @@ const METRIC_OPTS = METRICS.map((m) => ({ value: m.key, label: m.label }));
 export default function MapPage() {
   const [metricKey, setMetricKey] = React.useState<MetricKey>('sanctioned');
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
+  const { DISTRICTS, STATE, fy } = useData();
   const metric = METRICS.find((m) => m.key === metricKey)!;
-  const [lo, hi] = metricRange(metric);
+  const [lo, hi] = metricRange(metric, DISTRICTS);
   const sel = selectedId ? DISTRICTS.find((d) => d.id === selectedId) : undefined;
   const ranked = [...DISTRICTS].sort((a, b) => metric.value(b) - metric.value(a));
 
@@ -43,7 +44,7 @@ export default function MapPage() {
         <Card className="overflow-hidden p-0">
           <div className="h-[560px] w-full p-3">
             <div className="h-full w-full overflow-hidden rounded-xl border border-line">
-              <MapDrill metricKey={metricKey} selectedId={selectedId} onSelect={setSelectedId} />
+              <MapDrill metricKey={metricKey} selectedId={selectedId} onSelect={setSelectedId} rows={DISTRICTS} dataKey={fy} />
             </div>
           </div>
           {/* legend */}
@@ -65,7 +66,6 @@ export default function MapPage() {
                   <div className="font-display text-[18px] font-semibold text-ink">{sel.name} <span className="text-[13px] font-normal text-muted">{sel.nameMr}</span></div>
                   <div className="text-[11px] text-muted">{sel.division} · {sel.works.total.toLocaleString('en-IN')} projects</div>
                 </div>
-                <TierBadge tier={sel.tier} withRange />
               </div>
               <div className="mt-4 grid grid-cols-3 gap-2">
                 <StatBox n={crore(sel.cumulative, 1)} label="sanctioned" color={C.brand} />

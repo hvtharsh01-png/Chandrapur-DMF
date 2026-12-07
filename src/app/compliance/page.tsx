@@ -1,10 +1,11 @@
 'use client';
 import * as React from 'react';
-import { DISTRICTS, MANDATES, TOTAL_CHECKS, compliance23, districtCompliance23, ragForPct, STATE } from '@/lib/data';
+import { MANDATES, TOTAL_CHECKS, compliance23, districtCompliance23, ragForPct } from '@/lib/data';
+import { useData } from '@/lib/year';
 import { C, RAG } from '@/lib/theme';
 import { pct } from '@/lib/format';
 import { Card, Segmented } from '@/components/ui';
-import { Gauge, RagPill, TierBadge } from '@/components/kit';
+import { Gauge, RagPill } from '@/components/kit';
 import { Icon } from '@/lib/icons';
 import { MandateMethod } from '@/components/MandateMethod';
 
@@ -18,14 +19,15 @@ const VIEW_OPTS = [
 
 export default function CompliancePage() {
   const [view, setView] = React.useState<'status' | 'how'>('status');
-  const DIST = React.useMemo(() => districtCompliance23(), []);
-  const C23 = React.useMemo(() => new Map(DISTRICTS.map((d) => [d.id, compliance23(d)])), []);
+  const { DISTRICTS, STATE, DISTRICT_TOTALS } = useData();
+  const DIST = React.useMemo(() => districtCompliance23(DISTRICT_TOTALS), [DISTRICT_TOTALS]);
+  const C23 = React.useMemo(() => new Map(DISTRICTS.map((d) => [d.id, compliance23(d)])), [DISTRICTS]);
   const slaWithin = pct(STATE.grievOpen - STATE.grievSlaBreached, STATE.grievOpen);
   const assessedAll = DIST.assessed;
 
-  const rows: { key: string; name: string; sub?: string; tier?: 'A' | 'B' | 'C'; c: ReturnType<typeof compliance23>; strong?: boolean }[] = [
+  const rows: { key: string; name: string; sub?: string; c: ReturnType<typeof compliance23>; strong?: boolean }[] = [
     { key: 'dist', name: 'District Mineral Foundation, Chandrapur', sub: 'district-wide', c: DIST, strong: true },
-    ...DISTRICTS.map((d) => ({ key: d.id, name: d.name, tier: d.tier, c: C23.get(d.id)! })),
+    ...DISTRICTS.map((d) => ({ key: d.id, name: d.name, c: C23.get(d.id)! })),
   ];
 
   return (
@@ -102,7 +104,6 @@ export default function CompliancePage() {
             <thead>
               <tr className="border-b-2 border-line text-[10px] uppercase tracking-wide text-muted">
                 <th className="sticky left-0 bg-white px-5 py-2 text-left font-semibold">Unit</th>
-                <th className="px-2 py-2 text-center font-semibold">Tier</th>
                 {MANDATES.map((m, mi) => (
                   <th key={m.n} className="px-1.5 py-2 text-center font-semibold" title={m.name}>
                     <span className="block text-ink">{m.n}</span>
@@ -121,7 +122,6 @@ export default function CompliancePage() {
                     <td className={`sticky left-0 px-5 py-2 text-ink ${r.strong ? 'bg-brand-50 font-bold' : 'bg-white font-medium'}`}>
                       {r.name}{r.sub && <span className="ml-1.5 align-middle text-[8.5px] font-bold uppercase tracking-wide text-brand-600">· {r.sub}</span>}
                     </td>
-                    <td className="px-2 py-2 text-center">{r.tier ? <TierBadge tier={r.tier} /> : <span className="text-muted">–</span>}</td>
                     {c23.mandates.map((me, mi) => {
                       const allNa = me.assessed === 0;
                       const cellRag = allNa ? 'na' : me.met === me.assessed && me.assessed === me.total ? 'ok' : me.met > 0 ? 'warn' : 'bad';

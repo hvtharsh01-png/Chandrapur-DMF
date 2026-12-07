@@ -59,7 +59,7 @@ export default function LoginPage() {
       {/* branding + map art — left / centre */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62%] lg:block">
         <div className="absolute left-[5%] top-[7%] max-w-[46%]">
-          <DmfMark size={96} className="mb-5 shadow-[0_18px_40px_-14px_rgba(8,27,69,0.55)] ring-4 ring-white/80" />
+          <DmfMark size={96} className="mb-5 rounded-full bg-white p-1.5 shadow-[0_18px_40px_-14px_rgba(8,27,69,0.55)] ring-4 ring-white/80" />
           <div className="font-display text-[15px] font-semibold uppercase tracking-[0.3em] text-brand-700">Maharashtra</div>
           <div className="mt-1 font-display text-[clamp(30px,3.7vw,62px)] font-extrabold leading-[1] tracking-tight text-brand-800">DISTRICT MINERAL<br />FOUNDATION<br /><span style={{ color: '#f97316' }}>CHANDRAPUR</span></div>
           <div className="mt-3 text-[13px] font-semibold uppercase tracking-[0.18em] text-brand-700">For a stronger, inclusive and greener Chandrapur</div>

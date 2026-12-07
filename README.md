@@ -24,12 +24,25 @@ The district itself is the roll-up exported as `STATE` from `src/lib/data`.
 | `/login` | Login with a Chandrapur boundary + block backdrop |
 | `/` | **District Command Centre** — sanctioned / spent / completed / ongoing / not started / overdue, block delivery ranking, FY & sector charts |
 | `/compliance` | PMKKKY 10 mandates · 23 checkpoints — computed where the portal allows, **pending** elsewhere; district + block matrix |
-| `/districts` | **Blocks & funding tiers** (> ₹100 Cr · ₹60–100 Cr · < ₹60 Cr sanctioned) |
+| `/districts` | **Blocks** — all 15, searchable and sortable |
 | `/map` | Real block boundaries (LGD sub-districts) shaded by sanctioned / delivery score / spend / projects |
 | `/funds` | Sanctioned vs spent by sector, block and **implementing agency**, FY trend, Chandrapur-in-Maharashtra context |
 | `/works` | Four-gate tracker over the **39 largest real projects** (portal project IDs), with search & filters |
 | `/interventions` | Flagship interventions (cancer care, roads, water, libraries, SHG livelihoods…) — real themes |
 | `/beneficiaries`, `/outcomes`, `/field`, `/procurement` | Retained modules — see *Illustrative data* below |
+
+## Financial-year filter
+The dashboard, compliance, blocks, map, funds, works and beneficiaries pages follow a **Financial year** filter. Single-year
+figures come from `src/lib/data/by-year.json` (aggregated from the same 9,415 portal records; the years add up to the all-years
+totals). 2022-23 has no projects on the portal, so it is not listed.
+
+## Funds collected
+**₹2,500 Cr** is a figure supplied by the Foundation (`FUNDS_COLLECTED` in `src/lib/data/index.ts`). It is not published on the
+National DMF Portal and has no year-wise split, so the year filter does not change it.
+
+## Seal
+`public/seal-maharashtra.svg` is an orange-only rendering of the supplied Seal of Maharashtra (original in `assets/`). The state
+emblem is for authorised government use — confirm that authorisation before a public launch.
 
 ## Data provenance
 
@@ -67,7 +80,7 @@ Maharashtra → Chandrapur in a browser, replay the table's own request with `le
 
 ## Known gaps / next steps
 * **Block boundaries** come from the LGD sub-district layer (ramSeraph/indian_admin_boundaries), trimmed to Chandrapur's 15 blocks (~350 KB). Two names differ from the portal (LGD "Sawali" = Saoli, "Nagbhir" = Nagbhid) and are mapped by id in `public/geo/chandrapur_blocks.geojson`. The login backdrop still uses a coarser district outline.
-* **Emblem**: the supplied logo lives in `assets/logo-original.jpeg`; `public/logo.png` (circular crop) and `src/app/icon.png` (favicon) are generated from it and used through `DmfMark` in `src/lib/icons.tsx`. A clean export of the logo (the photo has a stray cursor icon over the “A” in CHANDRAPUR) would sharpen it.
+* **Emblem**: see *Seal* above.
 * **Auth** is a client-side demo gate (credentials are in the bundle) — replace with real SSO before going online.
 * **Next.js 14.2.5** (the template's version) has published security advisories; upgrade to a patched 14.2.x before deploying.
 
